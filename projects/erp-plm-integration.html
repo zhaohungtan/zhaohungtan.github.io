@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Harry Tan's part-number generation and ERP–PLM integration case study draft.">
+  <title>Part-number generator and ERP–PLM integration | Harry Tan</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap navigation" aria-label="Main">
+      <a class="wordmark" href="../">Harry Tan</a>
+      <div class="nav-links">
+        <a href="../#work">All projects</a>
+        <a href="../#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <header class="detail-header">
+      <div class="wrap">
+        <p class="eyebrow">Case study draft</p>
+        <h1>Part-number generator and ERP–PLM integration</h1>
+        <p>Working with a software engineer, I helped bring part-number reservation and manufacturing BOMs into Onshape.</p>
+      </div>
+    </header>
+    <div class="wrap case-layout">
+      <section>
+        <h2>The problem</h2>
+        <p>Engineers needed to reserve part numbers and release designs from CAD. Manufacturing needed a consistent view of the released bill of materials and the stations that use it.</p>
+      </section>
+      <section>
+        <h2>The data</h2>
+        <p>The integration connected Onshape part records and part numbers with Odoo manufacturing bills of materials and station sequences.</p>
+      </section>
+      <section>
+        <h2>How I modeled it</h2>
+        <p>We embedded the part-number reservation workflow in Onshape and read live manufacturing BOMs from Odoo to render the factory station sequence as the build changed.</p>
+        <figure class="diagram">
+          <figcaption>What engineers could do in Onshape</figcaption>
+          <ol class="flow" aria-label="Part release and manufacturing readback">
+            <li>Open CAD part</li><li>Reserve number</li><li>Release part</li><li>View Odoo BOM and stations</li>
+          </ol>
+        </figure>
+      </section>
+      <section>
+        <h2>How I would validate it</h2>
+        <p>Test duplicate reservations and retry behavior, trace a part and revision across both systems, and compare the rendered station sequence with the manufacturing team’s source data.</p>
+        <figure class="chart">
+          <figcaption>Passing checks in a sample release <small>Illustrative results · 0–6 checks</small></figcaption>
+          <div class="bar-set">
+            <div class="bar-line checks"><span>Reservation</span><div class="bar-track" aria-hidden="true"><span style="--bar:100%"></span></div><strong>6 of 6</strong></div>
+            <div class="bar-line checks"><span>BOM sync</span><div class="bar-track" aria-hidden="true"><span style="--bar:66.67%"></span></div><strong>4 of 5</strong></div>
+            <div class="bar-line checks"><span>Station routing</span><div class="bar-track" aria-hidden="true"><span style="--bar:50%"></span></div><strong>3 of 4</strong></div>
+          </div>
+        </figure>
+      </section>
+      <section>
+        <h2>The impact</h2>
+        <p>Engineers could reserve part numbers and release parts from their design tool. Manufacturing could see a station sequence driven by the underlying ERP data.</p>
+      </section>
+      <section>
+        <h2>What I’d do next</h2>
+        <p>Add automated checks for revision mismatches and an audit trail that traces a reservation through release and manufacturing readback.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap footer"><span>Harry Tan</span><a href="../#work">Back to projects</a></footer>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Harry Tan builds data systems for factories and supply chains. See case studies in warehouse planning, slotting, and ERP–PLM integration.">
+  <meta name="theme-color" content="#142620">
+  <title>Harry Tan | Data Systems for Factories & Supply Chains</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./factory-simulator.css">
+  <script type="module" src="./factory-simulator.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap navigation" aria-label="Main">
+      <a class="wordmark" href="./">Harry Tan</a>
+      <div class="nav-links">
+        <a href="https://www.linkedin.com/in/harry-tan-184711202/">LinkedIn</a>
+        <a href="https://github.com/zhaohungtan">GitHub</a>
+        <a href="mailto:harrycs1209@gmail.com">Email</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-inner">
+        <h1 id="headline">
+          <span>Harry Tan,</span>
+          <img class="portrait" src="./assets/harry-tan.png" alt="" width="400" height="400">
+          I build data systems for factories and supply chains.
+        </h1>
+        <div class="hero-links">
+          <a class="button button-light" href="#work">Explore my work</a>
+          <a href="#factory">Try the factory simulator</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap work" id="work" aria-labelledby="work-heading">
+      <h2 id="work-heading" class="section-label">Featured projects</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3><a href="./projects/warehouse-capacity.html">Warehouse capacity planner</a></h3>
+          <p>Translate the build plan into inbound receipt workload and staffing needs by site.</p>
+          <a class="case-link" href="./projects/warehouse-capacity.html" aria-label="Read the warehouse capacity planner draft">Read case study draft</a>
+        </article>
+        <article class="project-card">
+          <h3><a href="./projects/slotting-and-packing.html">Slotting and packing optimizer</a></h3>
+          <p>Turn CAD part dimensions into feasible bin fits and a warehouse move list.</p>
+          <a class="case-link" href="./projects/slotting-and-packing.html" aria-label="Read the slotting and packing optimizer draft">Read case study draft</a>
+        </article>
+        <article class="project-card">
+          <h3><a href="./projects/erp-plm-integration.html">Part-number generator and ERP–PLM integration</a></h3>
+          <p>Build a part-release workflow across Onshape and Odoo with a software engineer.</p>
+          <a class="case-link" href="./projects/erp-plm-integration.html" aria-label="Read the ERP–PLM integration draft">Read case study draft</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="factory" id="factory" aria-labelledby="factory-heading">
+      <div class="wrap">
+        <div class="factory-intro">
+          <div>
+            <h2 id="factory-heading">Factory flow simulator</h2>
+            <p>Change the build plan or station staffing and see where work backs up during an eight-hour shift.</p>
+          </div>
+          <p class="factory-data-note">Illustrative factory · synthetic data</p>
+        </div>
+        <div class="sim-layout">
+          <form class="sim-controls" aria-label="Factory scenario controls">
+            <h3>Shift inputs</h3>
+            <div class="sim-control">
+              <label for="factory-plan">Planned builds</label>
+              <output id="factory-plan-value" for="factory-plan">48</output>
+              <input type="range" id="factory-plan" min="16" max="96" step="4" value="48">
+            </div>
+            <div class="sim-control">
+              <label for="factory-staff">Kitting staff</label>
+              <output id="factory-staff-value" for="factory-staff">2</output>
+              <input type="range" id="factory-staff" min="1" max="4" value="2">
+            </div>
+            <fieldset class="sim-arrivals">
+              <legend>Inbound schedule</legend>
+              <label><input type="radio" name="inbound" value="scheduled" checked> Scheduled</label>
+              <label><input type="radio" name="inbound" value="delayed"> Delayed</label>
+            </fieldset>
+            <div class="sim-control">
+              <label for="factory-hour">Shift time</label>
+              <output id="factory-hour-value" for="factory-hour">Hour 4 of 8</output>
+              <input type="range" id="factory-hour" min="0" max="8" value="4">
+            </div>
+            <button type="button" id="factory-play">Play shift</button>
+          </form>
+
+          <div class="sim-main">
+            <dl class="sim-metrics">
+              <div><dt>Builds complete</dt><dd id="factory-completed">—</dd></div>
+              <div><dt>On the floor</dt><dd id="factory-work-in-process">—</dd></div>
+              <div><dt>Still inbound</dt><dd id="factory-inbound">—</dd></div>
+            </dl>
+            <div class="sim-floor" aria-label="Factory floor">
+              <ol class="sim-stations" id="factory-stations"></ol>
+            </div>
+            <p class="sim-insight" id="factory-insight" aria-live="polite"></p>
+            <figure class="sim-chart">
+              <figcaption>Cumulative builds completed <small>By hour · full shift forecast</small></figcaption>
+              <ol class="sim-bars" id="factory-bars"></ol>
+            </figure>
+            <div class="sim-comparison">
+              <div>
+                <h3>Staffing what-if</h3>
+                <p id="factory-comparison"></p>
+              </div>
+              <button type="button" id="factory-apply-staff">Apply</button>
+            </div>
+          </div>
+        </div>
+        <details class="sim-method">
+          <summary>How the model works</summary>
+          <p>Each build requires one incoming parts set. Receiving, inspection, kitting, and assembly process only the sets available when the hour starts, plus any arrivals that hour at receiving. Unfinished work rolls forward. Each kitting operator can prepare four sets per hour, and the other station rates are fixed. The chart projects the full shift using the current inputs.</p>
+        </details>
+        <noscript><p class="sim-method">Enable JavaScript to interact with the factory model.</p></noscript>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="wrap about-inner">
+        <h2 id="about-heading" class="section-label">About</h2>
+        <div>
+          <p>I studied Data Science and Economics at UC Berkeley. At 1X Technologies, I worked on the systems behind humanoid robot production. My experience also spans Kohl’s, Spotify, and Infosys.</p>
+          <p>Outside work, I play volleyball 🏐 and enjoy competitive League of Legends.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap contact" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Let’s talk about your factory or supply chain.</h2>
+      <p>I’m available for consulting and project work in warehouse planning, inventory, and ERP–PLM integration. I’m also open to forward-deployed engineering, data science, and analytics roles.</p>
+      <div class="contact-links">
+        <a class="button button-dark" href="mailto:harrycs1209@gmail.com?subject=Factory%20or%20supply%20chain%20project">Discuss a project</a>
+        <a class="button button-outline" href="mailto:harrycs1209@gmail.com?subject=Career%20opportunity">Discuss a role</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Harry Tan</span>
+    <a href="#main">Back to top</a>
+  </footer>
+</body>
+</html>
