@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./factory-simulator.css">
   <script type="module" src="./factory-simulator.mjs"></script>
+  <script defer src="./contact.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -18,7 +19,7 @@
       <div class="nav-links">
         <a href="https://www.linkedin.com/in/harry-tan-184711202/">LinkedIn</a>
         <a href="https://github.com/zhaohungtan">GitHub</a>
-        <a href="mailto:harrycs1209@gmail.com">Email</a>
+        <a href="#contact">Contact</a>
       </div>
     </nav>
   </header>
@@ -138,9 +139,33 @@
       <h2 id="contact-heading">Let’s talk about your factory or supply chain.</h2>
       <p>I’m available for consulting and project work in warehouse planning, inventory, and ERP–PLM integration. I’m also open to forward-deployed engineering, data science, and analytics roles.</p>
       <div class="contact-links">
-        <a class="button button-dark" href="mailto:harrycs1209@gmail.com?subject=Factory%20or%20supply%20chain%20project">Discuss a project</a>
-        <a class="button button-outline" href="mailto:harrycs1209@gmail.com?subject=Career%20opportunity">Discuss a role</a>
+        <a class="button button-dark" data-contact-topic href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=harrycs1209%40gmail.com&amp;su=Factory%20or%20supply%20chain%20project">Discuss a project</a>
+        <a class="button button-outline" data-contact-topic href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=harrycs1209%40gmail.com&amp;su=Career%20opportunity">Discuss a role</a>
       </div>
+      <div class="contact-alternatives">
+        <span>harrycs1209@gmail.com</span>
+        <a href="https://www.linkedin.com/in/harry-tan-184711202/">Find me on LinkedIn</a>
+      </div>
+
+      <dialog id="contact-dialog" aria-labelledby="contact-topic" aria-describedby="contact-options">
+        <form method="dialog" class="contact-close">
+          <button type="submit" class="button button-outline" autofocus>Close</button>
+        </form>
+        <h3 id="contact-topic"></h3>
+        <p id="contact-options">Open a draft in your browser or copy the address for another email provider.</p>
+        <div class="contact-links">
+          <a id="contact-gmail" class="button button-dark" target="_blank" rel="noopener noreferrer">Open Gmail</a>
+          <a id="contact-outlook" class="button button-outline" target="_blank" rel="noopener noreferrer">Open Outlook.com</a>
+        </div>
+        <div class="contact-address">
+          <label for="contact-recipient">Email address</label>
+          <div>
+            <input id="contact-recipient" type="text" value="harrycs1209@gmail.com" readonly>
+            <button type="button" class="button button-outline" id="contact-copy">Copy email</button>
+          </div>
+          <p id="contact-copy-status" role="status"></p>
+        </div>
+      </dialog>
     </section>
   </main>
   <footer class="wrap footer">

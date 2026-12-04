@@ -38,7 +38,7 @@ h1 { font-size: clamp(2.65rem, 6.4vw, 5.5rem); }
 .hero h1 span { display: block; margin-bottom: .4rem; color: var(--accent); font-size: .48em; letter-spacing: -.02em; }
 .portrait { display: block; width: 5rem; height: 5rem; object-fit: cover; border-radius: 50%; border: 2px solid var(--accent); margin: .65rem 0 .9rem; }
 .hero-links { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.15rem; font-size: .9rem; }
-.button { display: inline-block; padding: .65rem 1.05rem; font-size: .9rem; font-weight: 650; text-decoration: none; }
+.button { display: inline-block; padding: .65rem 1.05rem; font: inherit; font-size: .9rem; font-weight: 650; text-decoration: none; cursor: pointer; }
 .button-light { background: var(--accent); color: var(--ink); }
 .button-light:hover { background: #d5edbf; }
 .button-dark { color: var(--paper); background: var(--ink); }
@@ -63,6 +63,17 @@ h1 { font-size: clamp(2.65rem, 6.4vw, 5.5rem); }
 .contact h2 { max-width: 25ch; margin-bottom: 1.15rem; font-size: clamp(1.9rem, 4.2vw, 3.7rem); }
 .contact p { max-width: 62ch; color: var(--text); }
 .contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .85rem; }
+.contact-alternatives { display: flex; flex-wrap: wrap; gap: .2rem 1rem; color: var(--text); font-size: .9rem; margin-top: .85rem; }
+#contact-dialog { width: min(30rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); margin: auto; padding: 1.15rem; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); }
+#contact-dialog::backdrop { background: #142620b0; }
+#contact-dialog h3 { font-size: 1.25rem; margin-block: .4rem; }
+.contact-close { display: flex; justify-content: end; margin: 0; }
+.contact-close .button { padding: .25rem .55rem; }
+.contact-address { display: grid; gap: .3rem; margin-top: 1rem; }
+.contact-address label { color: var(--text); font-size: .875rem; }
+.contact-address > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.contact-address input { flex: 1 1 12rem; min-width: 0; padding: .5rem; border: 1px solid var(--rule); color: var(--ink); background: white; font: inherit; }
+#contact-copy-status { min-height: 1.5em; color: var(--text); font-size: .875rem; }
 .footer { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; padding-block: 1.2rem; border-top: 1px solid var(--rule); font-size: .9rem; }
 .footer span { font-weight: 700; }
 
