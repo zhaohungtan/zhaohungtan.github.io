@@ -1,0 +1,123 @@
+---
+import Layout from "../components/Layout.astro";
+import Factory from "../components/Factory.astro";
+import ProjectArt from "../components/ProjectArt.astro";
+import { projects } from "../data/projects";
+import regions from "../data/sample-regions.json";
+const quantity = regions.find((r) => r.text === "20")!.box;
+---
+
+<Layout
+  title="Harry Tan | Applied AI & data systems"
+  description="I build AI and data systems for the factory floor. Explore warehouse and manufacturing case studies, inspect a packing slip with on-device AI, or simulate a shift."
+>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow hero-kicker">
+        <span class="rulemark" aria-hidden="true"></span> Applied AI &amp; data systems
+      </p>
+      <h1>
+        I build AI and<br />data systems for<br /><em>the factory floor.</em>
+      </h1>
+      <p class="lede">
+        At 1X, I used CAD data to help free <strong>10 warehouse shelves</strong
+        > and cut dock-to-stock time by <strong>10%.</strong>
+      </p>
+      <div class="actions">
+        <a class="button solid" href="/receiving.html">Try the receiving demo</a
+        ><a class="textlink" href="#work">Explore my work</a>
+      </div>
+    </div>
+    <figure class="hero-console">
+      <figcaption>
+        <span class="console-label">Receiving inspection</span><span
+          class="mono">PO-1842</span>
+      </figcaption>
+      <div class="scan-bed">
+        <div class="sheet">
+          <img
+            src="/demo/packing-slip.png"
+            width="968"
+            height="688"
+            alt="Synthetic Meridian Supply packing slip. The highlighted line shows 20 mounting brackets shipped."
+          />
+          <span
+            class="boxmark"
+            style={`left:${quantity[0] * 100 - 1.6}%;top:${quantity[1] * 100 - 1.5}%;width:${(quantity[2] - quantity[0]) * 100 + 3.2}%;height:${(quantity[3] - quantity[1]) * 100 + 3}%`}
+          ></span>
+        </div>
+      </div>
+      <a class="console-result" href="/receiving.html#evidence"
+        ><span><small>HT-204 / Quantity check</small><b>4 units short</b></span
+        ><span class="result-count"><strong>20</strong> / 24 ordered</span></a
+      >
+    </figure>
+  </section>
+  <section class="work wrap" id="work">
+    <div class="sectionhead">
+      <div><p class="eyebrow">1X Technologies</p><h2>Selected work</h2></div><p>
+        Systems I helped build for humanoid robot production.
+      </p>
+    </div>
+    <div class="cards">
+      {
+        projects.map((p) => (
+          <article class="project">
+            <a href={"/projects/" + p.slug + ".html"}>
+              <>
+                <ProjectArt slug={p.slug} />
+                <div class="project-copy">
+                  <>
+                    <p class="eyebrow">{p.discipline}</p>
+                    <h3>{p.title}</h3>
+                    <p>{p.summary}</p>
+                    <strong>{p.outcome}</strong>
+                  </>
+                </div>
+              </>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+  <Factory />
+  <section class="wrap about" id="about">
+    <img
+      src="/assets/harry-tan.png"
+      width="400"
+      height="400"
+      loading="lazy"
+      alt="Harry Tan"
+    /><div>
+      <p class="eyebrow">About me</p><h2>Harry Tan</h2><p>
+        I studied Data Science and Economics at UC Berkeley. At 1X, my work has
+        ranged from warehouse planning to connecting engineering and
+        manufacturing systems. At Kohl’s, I led a GenAI project that extracted
+        product attributes from a retail catalog of more than 20 million rows.
+      </p><p>
+        Outside work, you’ll find me on a volleyball court or playing
+        competitive League of Legends.
+      </p>
+    </div>
+  </section>
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Get in touch</p><h2>Let’s talk about the role.</h2><p
+        >
+          I’m interested in applied AI, data engineering, and forward-deployed
+          roles where I can work directly with operators.
+        </p>
+      </div><div class="contact-actions">
+        <a
+          class="button light"
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=harrycs1209%40gmail.com&su=Career%20opportunity"
+          data-contact-topic>Discuss a role</a
+        ><a href="mailto:harrycs1209@gmail.com">harrycs1209@gmail.com</a><a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=harrycs1209%40gmail.com&su=Factory%20or%20supply%20chain%20project"
+          data-contact-topic>Discuss a project</a>
+      </div>
+    </div>
+  </section>
+</Layout>

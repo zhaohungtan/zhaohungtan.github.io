@@ -1,0 +1,34 @@
+---
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+---
+
+<div class:list={["project-art", slug]} aria-hidden="true">
+  {
+    slug === "slotting-and-packing" ? (
+      <div class="rack">
+        {Array.from({ length: 18 }, (_, i) => (
+          <i class:list={{ empty: [3, 4, 10, 15].includes(i) }} />
+        ))}
+      </div>
+    ) : slug === "erp-plm-integration" ? (
+      <div class="route-art">
+        <>
+          <b>CAD</b>
+          <span />
+          <b>PLM</b>
+          <span />
+          <b>BOM</b>
+        </>
+      </div>
+    ) : (
+      <div class="bars-art">
+        {[32, 42, 37, 52, 61, 56, 74, 68, 83, 97].map((h) => (
+          <i style={"height:" + h + "%"} />
+        ))}
+      </div>
+    )
+  }
+</div>

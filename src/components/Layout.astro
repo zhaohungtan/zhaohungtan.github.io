@@ -1,0 +1,63 @@
+---
+import "@fontsource/barlow-condensed/latin-600.css";
+import "@fontsource/barlow-condensed/latin-700.css";
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "../styles/site.css";
+import ContactDialog from "./ContactDialog.astro";
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const contact =
+  "https://mail.google.com/mail/?view=cm&fs=1&to=harrycs1209%40gmail.com&su=Career%20opportunity";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <meta name="description" content={description} /><meta
+      name="theme-color"
+      content="#193c30"
+    />
+    <meta property="og:title" content={title} /><meta
+      property="og:description"
+      content={description}
+    />
+    <meta property="og:type" content="website" /><link
+      rel="icon"
+      href="/assets/harry-tan.png"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <nav class="wrap nav" aria-label="Main">
+        <a class="brand" href="/" aria-label="Harry Tan, homepage"
+          ><span class="brandmark" aria-hidden="true">HT</span> Harry Tan</a
+        >
+        <div class="navlinks">
+          <a href="/#work">Work</a><a href="/#about">About</a><a
+            class="navcontact"
+            href={contact}
+            data-contact-topic>Discuss a role</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wrap footer">
+      <a class="brand" href="/">Harry Tan</a><div>
+        <a href="https://github.com/zhaohungtan">GitHub</a><a
+          href="https://www.linkedin.com/in/harry-tan-184711202/">LinkedIn</a
+        ><a href="#main">Back to top</a>
+      </div>
+    </footer>
+    <ContactDialog />
+  </body>
+</html>

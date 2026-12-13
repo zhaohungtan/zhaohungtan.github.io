@@ -1,0 +1,38 @@
+---
+import Layout from "../../components/Layout.astro";
+import ProjectArt from "../../components/ProjectArt.astro";
+import { projects } from "../../data/projects";
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+const { project } = Astro.props;
+---
+
+<Layout title={project.title + " | Harry Tan"} description={project.summary}>
+  <article class="case wrap">
+    <a class="back" href="/#work">All projects</a>
+    <p class="eyebrow">{project.discipline} / 1X Technologies</p>
+    <h1>{project.title}</h1><p class="case-lead">{project.summary}</p>
+    <div class="case-columns">
+      <aside>
+        <ProjectArt slug={project.slug} /><p class="eyebrow">Outcome</p><strong
+          >{project.outcome}</strong>
+      </aside>
+      <div class="case-body">
+        <section><h2>The problem</h2><p>{project.problem}</p></section>
+        <section><h2>My contribution</h2><p>{project.work}</p></section>
+        <figure>
+          <figcaption>Illustrative workflow · synthetic example</figcaption><ol>
+            {project.steps.map((s) => <li>{s}</li>)}
+          </ol><p>{project.figure}</p>
+        </figure>
+        <section><h2>What changed</h2><p>{project.result}</p></section>
+        <section><h2>How I’d validate it</h2><p>{project.test}</p></section>
+        <a href="/#work">Explore the other projects</a>
+      </div>
+    </div>
+  </article>
+</Layout>

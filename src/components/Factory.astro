@@ -1,0 +1,71 @@
+---
+import "../styles/factory-simulator.css";
+---
+    <section class="factory" id="factory" aria-labelledby="factory-heading">
+      <div class="wrap">
+        <div class="factory-intro">
+          <div>
+            <h2 id="factory-heading">Factory flow simulator</h2>
+            <p>Change the build plan or station staffing and see where work backs up during an eight-hour shift.</p>
+          </div>
+          <p class="factory-data-note">Illustrative factory · synthetic data</p>
+        </div>
+        <div class="sim-layout">
+          <form class="sim-controls" aria-label="Factory scenario controls">
+            <h3>Shift inputs</h3>
+            <div class="sim-control">
+              <label for="factory-plan">Planned builds</label>
+              <output id="factory-plan-value" for="factory-plan">48</output>
+              <input type="range" id="factory-plan" min="16" max="96" step="4" value="48">
+            </div>
+            <div class="sim-control">
+              <label for="factory-staff">Kitting staff</label>
+              <output id="factory-staff-value" for="factory-staff">2</output>
+              <input type="range" id="factory-staff" min="1" max="4" value="2">
+            </div>
+            <fieldset class="sim-arrivals">
+              <legend>Inbound schedule</legend>
+              <label><input type="radio" name="inbound" value="scheduled" checked> Scheduled</label>
+              <label><input type="radio" name="inbound" value="delayed"> Delayed</label>
+            </fieldset>
+            <div class="sim-control">
+              <label for="factory-hour">Shift time</label>
+              <output id="factory-hour-value" for="factory-hour">Hour 4 of 8</output>
+              <input type="range" id="factory-hour" min="0" max="8" value="4">
+            </div>
+            <button type="button" id="factory-play">Play shift</button>
+          </form>
+
+          <div class="sim-main">
+            <dl class="sim-metrics">
+              <div><dt>Builds complete</dt><dd id="factory-completed">—</dd></div>
+              <div><dt>On the floor</dt><dd id="factory-work-in-process">—</dd></div>
+              <div><dt>Still inbound</dt><dd id="factory-inbound">—</dd></div>
+            </dl>
+            <div class="sim-floor" aria-label="Factory floor">
+              <ol class="sim-stations" id="factory-stations"></ol>
+            </div>
+            <p class="sim-insight" id="factory-insight" aria-live="polite"></p>
+            <figure class="sim-chart">
+              <figcaption>Cumulative builds completed <small>By hour · full shift forecast</small></figcaption>
+              <ol class="sim-bars" id="factory-bars"></ol>
+            </figure>
+            <div class="sim-comparison">
+              <div>
+                <h3>Staffing what-if</h3>
+                <p id="factory-comparison"></p>
+              </div>
+              <button type="button" id="factory-apply-staff">Apply</button>
+            </div>
+          </div>
+        </div>
+        <details class="sim-method">
+          <summary>How the model works</summary>
+          <p>Each build requires one incoming parts set. Receiving, inspection, kitting, and assembly process only the sets available when the hour starts, plus any arrivals that hour at receiving. Unfinished work rolls forward. Each kitting operator can prepare four sets per hour, and the other station rates are fixed. The chart projects the full shift using the current inputs.</p>
+        </details>
+        <noscript><p class="sim-method">Enable JavaScript to interact with the factory model.</p></noscript>
+      </div>
+    </section>
+
+
+<script>import "../lib/factory-simulator.mjs";</script>

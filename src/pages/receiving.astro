@@ -1,0 +1,102 @@
+---
+import Layout from "../components/Layout.astro";
+import {
+  sampleOrder,
+  readQuantity,
+  describeDifference,
+} from "../lib/receiving";
+import regions from "../data/sample-regions.json";
+---
+
+<Layout
+  title="Receiving inspection | Harry Tan"
+  description="Inspect a packing slip against a purchase order with on-device vision AI. Explore a real model result or read your own image locally."
+>
+  <article class="lab wrap">
+    <a class="back" href="/">Harry Tan’s portfolio</a><p class="eyebrow">
+      Independent portfolio demo
+    </p>
+    <h1>Receiving inspection</h1><p class="case-lead">
+      Check what a supplier shipped against what the warehouse ordered. Select a
+      finding to see where the model read it.
+    </p>
+    <div class="modebar" aria-label="Demo mode">
+      <button id="example-mode" aria-pressed="true">Worked example</button
+      ><button id="live-mode" aria-pressed="false">Try your own slip</button>
+    </div>
+    <div class="labgrid">
+      <section class="labpanel" aria-labelledby="document-title">
+        <h2 id="document-title">Packing slip</h2><p id="doc-note">
+          Synthetic document · precomputed Florence-2 reading
+        </p>
+        <div class="evidence-bed" id="evidence">
+          <div id="document-image">
+            <img
+              src="/demo/packing-slip.png"
+              id="slip"
+              width="968"
+              height="688"
+              alt="Meridian Supply sample packing slip with two line items."
+            /><span class="evidence-mark" id="mark" hidden></span>
+          </div><p id="empty-image" hidden>
+            Select a packing-slip image to preview it here.
+          </p>
+        </div>
+        <div class="live-form" id="live-form" hidden>
+          <label for="upload">Packing-slip image (PNG or JPEG)</label><input
+            id="upload"
+            type="file"
+            accept="image/png,image/jpeg"
+          /><small
+            >Up to 12 MB. Your image and purchase order stay on this device.</small
+          >
+          <p>
+            First use downloads about 305 MB of model and runtime files. The
+            model can be reused from your browser’s cache.
+          </p>
+          <div class="actions">
+            <button class="button solid" id="scan" disabled
+              >Read slip on this device</button
+            ><button class="button outline" id="cancel" hidden>Cancel</button>
+          </div>
+        </div>
+        <p class="status" id="scan-status" role="status"></p>
+      </section><section class="labpanel" aria-labelledby="result-title">
+        <h2 id="result-title">Purchase order</h2><p id="po-note">
+          PO-1842 · compare the two line items
+        </p>
+        <div id="order-editor" hidden>
+          <div id="order-inputs"></div><button class="smallbutton" id="add-line"
+            >Add order line</button>
+        </div>
+        <h3 class="result-title">Receiving findings</h3>
+        <div id="findings">
+          {
+            sampleOrder.map((line) => (
+              <p>
+                {line.part} ·{" "}
+                {describeDifference(
+                  line.ordered,
+                  readQuantity(line.part, regions).quantity,
+                )}
+              </p>
+            ))
+          }
+        </div>
+        <p class="status" role="status" id="selection"></p>
+        <details class="model-notes">
+          <summary>How the check works</summary><p>
+            Florence-2 locates text on the slip. The comparison matches each
+            purchase-order part number to a line and checks its quantity.
+            Repeated parts, missing values, and ambiguous numbers need review. A
+            correction applies to this session.
+          </p>
+        </details>
+      </section>
+    </div><noscript
+      >Enable JavaScript to select evidence or run the on-device model.</noscript
+    >
+  </article><script>
+    import "../lib/inspection";
+  </script>
+</Layout>
