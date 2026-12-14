@@ -1,0 +1,11 @@
+---
+import Readiness from "../../components/Readiness.astro";
+import report from "../../../.generated/readiness.json";
+export function getStaticPaths() {
+  return report.cases
+    .filter((c) => c.scenario !== "late-balance")
+    .map((c) => ({ params: { scenario: c.scenario } }));
+}
+---
+
+<Readiness scenario={Astro.params.scenario!} />

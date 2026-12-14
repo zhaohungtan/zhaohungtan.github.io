@@ -1,0 +1,317 @@
+---
+import Layout from "./Layout.astro";
+import report from "../../.generated/readiness.json";
+import "../styles/readiness.css";
+interface Props {
+  scenario: string;
+}
+const { scenario } = Astro.props;
+const current = report.cases.find((c) => c.scenario === scenario)!;
+const { data, checks } = report;
+const schedule = data.builds
+  .filter((b) => b.scenario === scenario)
+  .sort(
+    (a, b) =>
+      a.need_by.localeCompare(b.need_by) ||
+      a.build_id.localeCompare(b.build_id),
+  );
+const states: Record<string, string> = {
+  stock: "Covered by stock",
+  inbound: "Depends on a delivery",
+  short: "Short by the build date",
+  review: "Needs review",
+};
+const repo =
+  "https://github.com/zhaohungtan/zhaohungtan.github.io/blob/main/study/build-readiness/";
+function when(stamp: string) {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(new Date(stamp.replace(" ", "T") + "Z"));
+}
+const materials = data.bom.filter((b) =>
+  schedule.some((s) => s.assembly === b.assembly),
+);
+const stock = data.stock.filter(
+  (s) => s.scenario === scenario && s.as_of <= current.cutoff,
+);
+const orders = data.po_lines.filter((p) => p.scenario === scenario);
+const receipts = data.receipts.filter(
+  (r) => r.scenario === scenario && r.posted_at <= current.cutoff,
+);
+const confirmations = data.confirmations.filter(
+  (c) => c.scenario === scenario && c.recorded_at <= current.cutoff,
+);
+const decisions = schedule.map((build) => {
+  const check = checks.find(
+    (c) =>
+      c.actual.scenario === scenario && c.actual.build_id === build.build_id,
+  )!;
+  const result = check.actual;
+  const projected =
+    result.projected_units === null ? null : Number(result.projected_units);
+  const covered = Number(result.stock_units);
+  const missing = projected === null ? null : build.units - projected;
+  const held = stock.some(
+    (r) => r.part === result.attention_part && r.held > 0,
+  );
+  let owner = "Production Planning",
+    action = "Keep the build on schedule and reserve the usable parts.";
+  if (result.state === "short" && held) {
+    owner = "Receiving / Quality";
+    action =
+      "Check whether the held brackets can be released before the build.";
+  } else if (result.state === "short") {
+    owner = "Purchasing";
+    action =
+      scenario === "late-balance"
+        ? "Ask Meridian Supply whether the remaining four brackets can arrive by Friday at 9 am."
+        : "Confirm the next available supply of " +
+          result.attention_part +
+          " and advise Planning which units to reschedule.";
+  } else if (result.state === "inbound") {
+    owner = "Purchasing";
+    action =
+      "Reconfirm the arrival time for " +
+      result.attention_part +
+      " and alert Receiving before the build.";
+  } else if (result.state === "review") {
+    owner = "Receiving";
+    action =
+      "Confirm the pack size with the supplier before converting boxes to individual brackets.";
+  }
+  return { build, check, result, projected, covered, missing, owner, action };
+});
+const orderedCases = [...report.cases].sort((a, b) => {
+  const rank = (c: typeof a) =>
+    c.cohort === "worked" ? 0 : c.cohort === "practice" ? 1 : 2;
+  return rank(a) - rank(b) || a.scenario.localeCompare(b.scenario);
+});
+---
+
+<Layout
+  title={current.label + " · Build readiness | Harry Tan"}
+  description="Trace a short shipment through warehouse receipts, shelf stock, and the bill of materials to see which scheduled builds need action."
+>
+  <article class="ready wrap">
+    <a class="back" href="/receiving.html">Receiving inspection</a>
+    <p class="eyebrow">Independent case study · Synthetic records</p>
+    <h1>Which build is at risk?</h1>
+    <p class="case-lead">
+      {
+        current.cohort === "worked"
+          ? "A supplier ships 20 of 24 brackets. Follow the records to decide whether Friday’s work can go ahead."
+          : "Trace the scheduled build to usable stock and confirmed deliveries as of Thursday’s planning cutoff."
+      }
+    </p>
+    <nav class="case-switch" aria-label="Planning scenarios">
+      {
+        orderedCases.map((c) => (
+          <a
+            href={
+              c.scenario === "late-balance"
+                ? "/build-readiness.html"
+                : "/build-readiness/" + c.scenario + ".html"
+            }
+            aria-current={c.scenario === scenario ? "page" : undefined}
+          >
+            {c.label}
+          </a>
+        ))
+      }
+    </nav>
+    <header class="plan-head">
+      <h2>{current.label}</h2><span
+        >Planning cutoff · {when(current.cutoff)}</span>
+    </header>
+    <div class="worklist">
+      {
+        decisions.map(
+          ({ build, result, covered, projected, missing, owner, action }) => (
+            <section
+              class="decision"
+              aria-label={"Decision for build " + build.build_id}
+            >
+              <div class="result-board" data-state={result.state}>
+                <p class="eyebrow">
+                  {build.build_id} · {when(build.need_by)}
+                </p>
+                <h3>
+                  {missing === null
+                    ? "Quantity needs review"
+                    : missing > 0
+                      ? missing +
+                        (missing === 1 ? " unit" : " units") +
+                        " at risk"
+                      : result.state === "inbound"
+                        ? "Waiting on delivery"
+                        : "Build covered"}
+                </h3>
+                <div class="kit-strip" aria-hidden="true">
+                  {Array.from({ length: build.units }, (_, i) => (
+                    <span
+                      class={
+                        i < covered
+                          ? "kit available"
+                          : projected === null
+                            ? "kit uncertain"
+                            : i < projected
+                              ? "kit inbound"
+                              : "kit gap"
+                      }
+                    />
+                  ))}
+                </div>
+                <p>
+                  <strong>
+                    {covered} of {build.units}
+                  </strong>{" "}
+                  units can be built from usable stock.
+                </p>
+                <p>
+                  {projected === null
+                    ? "Coverage by the build date needs review."
+                    : projected +
+                      " covered by the build date, including confirmed arrivals."}
+                </p>
+              </div>
+              <div class="action-card">
+                <>
+                  <p class="eyebrow">Next action · {owner}</p>
+                  <h3>{states[result.state]}</h3>
+                  <p>{action}</p>
+                </>
+                {scenario === "shelf-spares" && (
+                  <p>
+                    Four brackets were already on the shelf. Together with the
+                    20 on receipt GR-71, they cover all six units.
+                  </p>
+                )}
+                <div class="record-links">
+                  <>
+                    <a href="#inventory">Check usable stock</a>
+                    <a href="#inbound">Trace supplier records</a>
+                    <a href="#requirements">See build requirements</a>
+                  </>
+                </div>
+              </div>
+            </section>
+          ),
+        )
+      }
+    </div>
+    <section class="evidence-section">
+      <h2>Evidence for the decision</h2>
+      <div class="records">
+        <section id="inventory">
+          <h3>Warehouse snapshot</h3>{
+            stock.map((r) => (
+              <p>
+                <strong>{r.part}</strong> · {r.gross} on hand, {r.held} held,{" "}
+                {r.gross - r.held} usable.
+              </p>
+            ))
+          }<p class="source-note">
+            The snapshot already includes posted receipts.
+          </p>
+        </section>
+        <section id="requirements">
+          <h3>Build schedule &amp; BOM</h3>{
+            schedule.map((b) => (
+              <p>
+                <strong>{b.build_id}</strong> · {b.units} × {b.assembly} due{" "}
+                {when(b.need_by)}.
+              </p>
+            ))
+          }{
+            materials.map((m) => (
+              <p>
+                {m.part} · {m.per_unit} per {m.assembly}.
+              </p>
+            ))
+          }
+        </section>
+        <section id="inbound">
+          <h3>Order &amp; supplier confirmation</h3>{
+            orders.map((p) => (
+              <p>
+                <strong>{p.po_line}</strong> · {p.ordered} {p.uom} of {p.part}{" "}
+                ordered.
+              </p>
+            ))
+          }{
+            confirmations.map((c) => (
+              <p>
+                <strong>{c.ack_id}</strong> · {c.confirmed} {c.uom} confirmed
+                cumulatively for {c.po_line}. Balance due {when(c.eta)}.
+              </p>
+            ))
+          }
+        </section>
+        <section>
+          <h3>Posted receipts</h3>{
+            receipts.map((r) => (
+              <p>
+                <strong>{r.event_id}</strong> · {r.quantity} {r.uom} on{" "}
+                {r.po_line} · {when(r.posted_at)}.
+              </p>
+            ))
+          }{
+            current.cohort === "worked" && (
+              <a href="/receiving.html#evidence">
+                View the supplier’s packing slip
+              </a>
+            )
+          }
+        </section>
+      </div>
+    </section>
+    <section class="method">
+      <h2>How the result was checked</h2>
+      <p>
+        {
+          report.personal
+            ? "The reconciliation query produced the results shown here."
+            : "The introductory DuckDB query calculates both worked examples from the warehouse snapshot and BOM. In both examples the next delivery falls after the build."
+        }
+      </p>
+      <p>
+        Each result is compared with an independently specified fixture
+        expectation during the site build.
+      </p>
+      <details>
+        <summary>Compare expected and actual results</summary>
+        {
+          decisions.map(({ build, check }) => (
+            <div class="comparison">
+              <h3>{build.build_id}</h3>
+              {[
+                { label: "Expected", row: check.expected },
+                { label: "SQL result", row: check.actual },
+              ].map(({ label, row }) => (
+                <p>
+                  <strong>{label}</strong> · {row.stock_units} from stock ·{" "}
+                  {row.projected_units ?? "unresolved"} by build time ·{" "}
+                  {states[row.state]}
+                  {row.attention_part ? " · " + row.attention_part : ""}
+                </p>
+              ))}
+            </div>
+          ))
+        }
+      </details>
+      <details>
+        <summary>Read the SQL used for this page</summary><pre
+          tabindex="0"><code>{report.source}</code></pre>
+      </details>
+      <p>
+        <a href={repo + report.sourceFile}>Query source</a> · <a
+          href={repo + "README.md"}>Study guide and exercises</a>
+      </p>
+    </section>
+  </article></Layout
+>

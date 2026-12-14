@@ -1,0 +1,82 @@
+[
+  {
+    "scenario": "late-balance",
+    "build_id": "FRI-01",
+    "stock_units": 5,
+    "projected_units": 5,
+    "state": "short",
+    "attention_part": "HT-204"
+  },
+  {
+    "scenario": "shelf-spares",
+    "build_id": "FRI-01",
+    "stock_units": 6,
+    "projected_units": 6,
+    "state": "stock",
+    "attention_part": null
+  },
+  {
+    "scenario": "quality-hold",
+    "build_id": "FRI-01",
+    "stock_units": 5,
+    "projected_units": 5,
+    "state": "short",
+    "attention_part": "HT-204"
+  },
+  {
+    "scenario": "split-delivery",
+    "build_id": "FRI-01",
+    "stock_units": 5,
+    "projected_units": 6,
+    "state": "inbound",
+    "attention_part": "HT-204"
+  },
+  {
+    "scenario": "duplicate-post",
+    "build_id": "FRI-01",
+    "stock_units": 3,
+    "projected_units": 6,
+    "state": "inbound",
+    "attention_part": "HT-204"
+  },
+  {
+    "scenario": "shared-supply",
+    "build_id": "FRI-01",
+    "stock_units": 4,
+    "projected_units": 4,
+    "state": "stock",
+    "attention_part": null
+  },
+  {
+    "scenario": "shared-supply",
+    "build_id": "FRI-02",
+    "stock_units": 3,
+    "projected_units": 3,
+    "state": "short",
+    "attention_part": "HT-204"
+  },
+  {
+    "scenario": "unclear-unit",
+    "build_id": "FRI-01",
+    "stock_units": 5,
+    "projected_units": null,
+    "state": "review",
+    "attention_part": "HT-204"
+  },
+  {
+    "scenario": "blind-a",
+    "build_id": "FRI-01",
+    "stock_units": 4,
+    "projected_units": 4,
+    "state": "short",
+    "attention_part": "HT-108"
+  },
+  {
+    "scenario": "blind-b",
+    "build_id": "FRI-01",
+    "stock_units": 4,
+    "projected_units": 6,
+    "state": "inbound",
+    "attention_part": "HT-204"
+  }
+]

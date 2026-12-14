@@ -145,6 +145,7 @@ button:disabled {
   gap: 0.7rem;
   margin-bottom: 1rem;
 }
+.ready-follow { margin-top: 1rem; font-size: .94rem; }
 .rulemark {
   width: 2.2rem;
   height: 3px;

@@ -1,0 +1,13 @@
+-- Harry’s reconciliation query. Write one SELECT statement, optionally using WITH.
+-- The public worked pair has its own introductory query.
+-- Result columns: scenario, build_id, stock_units, projected_units, state, attention_part.
+-- Read README.md for the contract. Start with a single case using:
+-- npm run lab -- inspect split-delivery
+-- npm run lab -- check split-delivery
+--
+-- Suggested CTEs to write and verify one at a time:
+-- 1. Visible receipt events at the scenario cutoff and quantity posted by PO line.
+-- 2. Latest known confirmation, outstanding quantity in eaches, and arrival time.
+-- 3. Material requirements by build, ordered by need_by then build_id.
+-- 4. Kits covered by usable stock and by stock plus timely confirmed supply.
+-- 5. One result row for each build with its decision and the part to investigate.
